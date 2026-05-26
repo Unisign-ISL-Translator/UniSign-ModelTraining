@@ -1,0 +1,14 @@
+# Install PyTorch with CUDA support first:
+#   pip install torch==2.6.0 torchvision==0.21.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cu124
+#
+# Then install the rest:
+#   pip install -r requirements.txt
+
+--extra-index-url https://download.pytorch.org/whl/cu124
+torch==2.6.0+cu124
+torchvision==0.21.0+cu124
+torchaudio==2.6.0+cu124
+numpy==2.4.3
+mediapipe==0.10.14
+opencv-python==4.13.0.92
+scipy==1.17.1
