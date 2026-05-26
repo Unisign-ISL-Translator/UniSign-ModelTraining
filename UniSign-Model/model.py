@@ -120,6 +120,28 @@ def build_full_adjacency():
     # Right wrist (body idx 5 → global 55+5=60) ↔ right hand root (21)
     A[21, 60] = 1; A[60, 21] = 1
 
+    # Hand ↔ Face connections (for distinguishing signs at different face positions)
+    # Face landmarks: 42=nose, 43=nose_bridge, 44=?, 45=forehead(MP10),
+    #   46=L_eye_inner, 47=L_mouth, 48=L_eye_outer, 49=chin(MP152),
+    #   50=R_eye_inner, 51=R_mouth, 52=R_eye_outer, 53=upper_lip, 54=lower_lip
+    NOSE = 42
+    FOREHEAD = 45
+    CHIN = 49
+    UPPER_LIP = 53
+    L_HAND_ROOT = 0
+    R_HAND_ROOT = 21
+
+    # Left hand root ↔ key face landmarks
+    for face_jt in [NOSE, FOREHEAD, CHIN, UPPER_LIP]:
+        A[L_HAND_ROOT, face_jt] = 1; A[face_jt, L_HAND_ROOT] = 1
+        A[R_HAND_ROOT, face_jt] = 1; A[face_jt, R_HAND_ROOT] = 1
+
+    # Face ↔ Body (nose to shoulders for head position context)
+    L_SHOULDER = 55  # body idx 0 → global 55
+    R_SHOULDER = 56  # body idx 1 → global 56
+    A[NOSE, L_SHOULDER] = 1; A[L_SHOULDER, NOSE] = 1
+    A[NOSE, R_SHOULDER] = 1; A[R_SHOULDER, NOSE] = 1
+
     # Self-loops
     np.fill_diagonal(A, 1)
 
